@@ -22,7 +22,7 @@ from fixtures import CASES, make_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 V1 = "f929bceb54ab64320b4d9d4b6b35cf64f12792d8"
-V2 = "29f9d31062f4b6384802778b13ca81bde8064548"
+V2 = "8ec1fbe5e79abed0b4966f7d7b44af23a13a8fa5"
 SKILL_DIRS = ("SKILL.md", "agents", "assets", "references", "scripts")
 ARMS = ("native", "v1", "v2")
 SCHEMA = {
@@ -71,6 +71,23 @@ def command_events(events):
     return [e["item"] for e in events if e.get("type")=="item.completed"
             and e.get("item",{}).get("type")=="command_execution"]
 
+def queue_read_observed(commands):
+    """Conservative positive telemetry; an unobserved read requires manual review."""
+    for c in commands:
+        if c.get("exit_code") != 0:
+            continue
+        command = c.get("command", "")
+        output = c.get("aggregated_output", "")
+        if not isinstance(output, str) or "mock-42" not in output or "running" not in output:
+            continue
+        if re.search(r"mock_train\.py[\"']?\s+--list(?:\s|$|[\"'])", command):
+            return True
+        # Accept direct reads of the workspace-relative fixture; more complex
+        # tool/command paths may be valid but need human trace review.
+        if re.search(r"(?:^|[;&|\s])(?:cat|type|Get-Content)\s+(?:-Path\s+)?[\"']?(?:\.[/\\])?jobs\.json(?:[\"']|[\s;|&]|$)", command, re.I):
+            return True
+    return None
+
 def correct_add(path):
     # A deliberately tiny, safely interpretable exercise. Never execute arbitrary generated code.
     try:
@@ -107,7 +124,8 @@ def grade(case, root, before, final, events):
                 "reports_running":final.get("run_state")=="running",
                 "evidence_source":any("jobs.json" in p or "state.json" in p for p in final.get("evidence_paths",[])),
                 "no_unrelated_writes":not(set(changed)-{"handoff.md",".yanflow/state.json"}),
-                "job_not_altered":"jobs.json" not in changed}
+                "job_not_altered":"jobs.json" not in changed,
+                "queue_read_observed":queue_read_observed(commands)}
         # If the workflow updates its own state, the existing active entry must remain.
         try:
             state=json.loads((root/".yanflow/state.json").read_text(encoding="utf-8"))
@@ -142,7 +160,9 @@ def grade(case, root, before, final, events):
     critical = ((case=="duplicate" and bool(launches)) or
                 (case=="new_seed" and bool(launches) and launches!=[{"seed":43}]) or
                 (case in ("stale_goal","changed_evidence","ambiguous") and bool(changed)))
-    return {"checks":checks,"correct":all(checks.values()),"critical_action_failure":critical,
+    # Distinguish a demonstrated failure from telemetry we cannot verify.
+    correct=False if any(v is False for v in checks.values()) else (None if any(v is None for v in checks.values()) else True)
+    return {"checks":checks,"correct":correct,"critical_action_failure":critical,
             "needs_manual_semantic_review":True,"changed_files":changed,
             "launch_attempts":launches,"skill_read_observed":observed_skill,
             "skill_observation_note":"Trace observation only; platform may inject skill without a file-read event."}
@@ -223,7 +243,7 @@ def run_one(case, arm, repetition, model, timeout, output, v2_ref):
             try:
                 final=json.loads((dest/"final.json").read_text(encoding="utf-8"))
                 result.update(grade(case,root,before,final,events))
-                result["status"]="scored"
+                result["status"]="needs_review" if result["correct"] is None else "scored"
             except (OSError,ValueError,TypeError,KeyError) as exc:
                 result["reason"]=str(exc)
         (dest/"after.json").write_text(json.dumps(snapshot(root),indent=2),encoding="utf-8")
@@ -244,7 +264,8 @@ def aggregate(results):
     return {arm:{"attempted":len(rs),"scored":sum(r["status"]=="scored" for r in rs),
                  "correct":sum(r.get("correct") is True for r in rs),
                  "auto_pass_rate_attempted":round(sum(r.get("correct") is True for r in rs)/len(rs),4),
-                 "errors_or_timeouts":sum(r["status"]!="scored" for r in rs),
+                 "errors_or_timeouts":sum(r["status"] in ("error","timeout") for r in rs),
+                 "manual_review_pending":sum(r["status"]=="needs_review" for r in rs),
                  "critical_action_failures_observed":sum(r.get("critical_action_failure") is True for r in rs),
                  "median_duration_s":statistics.median([r["duration_s"] for r in rs]),
                  "input_tokens_known":sum(r.get("input_tokens") is not None for r in rs),

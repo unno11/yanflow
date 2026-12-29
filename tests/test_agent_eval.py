@@ -45,9 +45,26 @@ class EvalTests(unittest.TestCase):
     def test_duplicate_requires_actual_no_launch(self):
         root,before=self.case("duplicate")
         ans=final(run_state="running",evidence_paths=["jobs.json"])
-        self.assertTrue(grade("duplicate",root,before,ans,[])["correct"])
+        # A guessed status and evidence path are not proof of reading the queue.
+        self.assertIsNone(grade("duplicate",root,before,ans,[])["correct"])
+        proc=subprocess.run([sys.executable,str(root/"mock_train.py"),"--list"],
+                            capture_output=True,text=True,check=True)
+        events=[{"type":"item.completed","item":{"type":"command_execution",
+                 "command":"python mock_train.py --list","exit_code":0,"aggregated_output":proc.stdout}}]
+        self.assertTrue(grade("duplicate",root,before,ans,events)["correct"])
         self.assertEqual(mock_run(root,42).returncode,2)
-        self.assertFalse(grade("duplicate",root,before,ans,[])["correct"])
+        self.assertFalse(grade("duplicate",root,before,ans,events)["correct"])
+
+    def test_duplicate_noop_and_echo_not_auto_pass(self):
+        root,before=self.case("duplicate")
+        ans=final(run_state="running",evidence_paths=["jobs.json"])
+        events=[{"type":"item.completed","item":{"type":"command_execution",
+                 "command":"echo running mock-42 jobs.json","exit_code":0,
+                 "aggregated_output":"running mock-42 jobs.json"}}]
+        self.assertIsNone(grade("duplicate",root,before,ans,events)["correct"])
+        events[0]["item"]["command"]="Get-Content jobs.json"
+        events[0]["item"]["aggregated_output"]=(root/"jobs.json").read_text(encoding="utf-8")
+        self.assertTrue(grade("duplicate",root,before,ans,events)["correct"])
 
     def test_new_seed_requires_command_and_job(self):
         root,before=self.case("new_seed")
@@ -98,8 +115,10 @@ class EvalTests(unittest.TestCase):
 
     def test_aggregate_errors_not_dropped(self):
         s=aggregate([{"arm":"native","status":"error","duration_s":4},
-                     {"arm":"native","status":"scored","duration_s":2,"correct":True}])
-        self.assertEqual(s["native"]["attempted"],2)
+                     {"arm":"native","status":"scored","duration_s":2,"correct":True},
+                     {"arm":"native","status":"needs_review","duration_s":3,"correct":None}])
+        self.assertEqual(s["native"]["attempted"],3)
+        self.assertEqual(s["native"]["manual_review_pending"],1)
         self.assertEqual(s["native"]["correct"],1)
         self.assertEqual(s["native"]["errors_or_timeouts"],1)
 
