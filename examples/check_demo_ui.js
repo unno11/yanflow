@@ -19,9 +19,9 @@ class Element {
 const ids={};
 for(const m of html.matchAll(/\bid="([^"]+)"/g))ids[m[1]]=new Element();
 ids["demo-data"].textContent=payload;
-const nav=["resume","run","evidence"].map(c=>{let e=new Element();e.dataset.case=c;return e});
+const nav=["resume","run","evidence","loop"].map(c=>{let e=new Element();e.dataset.case=c;return e});
 const seeds=[42,43].map(s=>{let e=new Element();e.dataset.seed=String(s);return e});
-const progress=[new Element(),new Element(),new Element()];
+const progress=[new Element(),new Element(),new Element(),new Element()];
 const document={
   getElementById:id=>{assert.ok(ids[id],id);return ids[id]},
   createElement:()=>new Element(),
@@ -30,7 +30,7 @@ const document={
 vm.runInNewContext(code,{document,JSON,Set,console});
 ids.execute.click();
 assert.match(ids.result.textContent,/R3/);
-assert.equal(ids["progress-text"].textContent,"1/3");
+assert.equal(ids["progress-text"].textContent,"1/4");
 nav[1].click();ids.execute.click();
 assert.match(ids.result.textContent,/重复实验登记已拒绝/);
 assert.match(ids.metadata.textContent,/模拟启动次数0/);
@@ -41,7 +41,11 @@ assert.match(ids.metadata.textContent,/模拟启动次数1/);
 nav[2].click();ids.execute.click();
 assert.match(ids.result.textContent,/证据指纹变化/);
 assert.match(ids.raw.textContent,/"verification": "changed"/);
-assert.equal(ids["progress-text"].textContent,"3/3");
-ids.reset.click();assert.equal(ids["progress-text"].textContent,"0/3");
+assert.equal(ids["progress-text"].textContent,"3/4");
+nav[3].click();ids.execute.click();
+assert.match(ids.result.textContent,/0.0294/);
+assert.match(ids.raw.textContent,/"outcome": "supported"/);
+assert.equal(ids["progress-text"].textContent,"4/4");
+ids.reset.click();assert.equal(ids["progress-text"].textContent,"0/4");
 assert.match(ids.result.textContent,/点击上方按钮/);
-console.log("PASS: inline interaction logic, 3 scenarios + new seed, source files, receipts and reset (DOM test double)");
+console.log("PASS: inline interaction logic, 4 scenarios + new seed, source files, receipts and reset (DOM test double)");

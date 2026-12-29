@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"evals"))
 from fixtures import make_fixture, spec
 from project_state import Registry, StateError
+from research_loop_demo import workflow
+from research_loop import summary
 
 HTML = ROOT/"demo/index.html"
 MARKER = re.compile(r'(<script id="demo-data" type="application/json">)[\s\S]*?(</script>)')
@@ -50,7 +52,22 @@ def build():
         verification = es["evidence_status"]["run-42"][0]
         assert rs["source_status"] == "changed" and verification["verification"] == "changed"
 
+        synthetic = tmp/"full-loop"
+        workflow(synthetic)
+        research = summary(Registry(synthetic),"Q1")
+        finding = research["record"]["finding"]
+        loop = {
+            "goal":(synthetic/"AGENTS.md").read_text(encoding="utf-8"),
+            "basis":(synthetic/"baseline.json").read_text(encoding="utf-8"),
+            "plan":(synthetic/"plan.md").read_text(encoding="utf-8"),
+            "handoff":(synthetic/"handoff.md").read_text(encoding="utf-8"),
+            "receipt":{"question":research["record"]["question"],"outcome":finding["outcome"],
+                       "claim":finding["claim"],"scope":finding["scope"],
+                       "proposed_next":finding["proposed_next"],"source_integrity":research["source_integrity"],
+                       "runs":research["linked_runs"]},
+        }
         return {
+            "loop":loop,
             "resume": {
                 "current": (resume/"AGENTS.md").read_text(encoding="utf-8"),
                 "handoff": (resume/"handoff.md").read_text(encoding="utf-8"),

@@ -1,5 +1,7 @@
 # 面试演示 · YanFlow V2
 
+新增第四场景「科研闭环」：实际运行的三种子合成数值实验及证据链回放，详见 [RESEARCH_LOOP](RESEARCH_LOOP.md)。面试时可优先演示第四场景，再按需点击前三个机制，强调它们如何支撑科研推进。
+
 ## 如何打开
 
 直接双击 [demo/index.html](../demo/index.html)。无需联网、Python、GPU、模型账号或安装 Skill。界面是离线交互回放，嵌入数据由实际 Python 项目登记工具和模拟调度器生成，不是在线 AI 聊天界面。
@@ -28,4 +30,4 @@ node examples/check_demo_ui.js
 python -B -m unittest discover -s tests -v
 ```
 
-HTML 中的三个场景及新实验分支，来自 `evals/fixtures.py` 的合成项目、`scripts/project_state.py` 和本地 mock scheduler。检查脚本重新执行这些功能并比对嵌入数据；Node 检查实际页面交互逻辑，使用轻量 DOM 测试替身而非真实浏览器。浏览器实际视觉验收仍需在可打开本地 HTML 的浏览器完成。
+HTML 中的四个场景及新实验分支，来自 `evals/fixtures.py` 的合成项目、`scripts/project_state.py` 和本地 mock scheduler。检查脚本重新执行这些功能并比对嵌入数据；Node 检查实际页面交互逻辑，使用轻量 DOM 测试替身而非真实浏览器。浏览器实际视觉验收仍需在可打开本地 HTML 的浏览器完成。
