@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研流 YanFlow · 科研协作工作台</title>
+<style>
+:root{--bg:#f4f6f7;--paper:#fff;--ink:#192d35;--muted:#64777e;--line:#e2e9e9;--accent:#176d61;--accent-dark:#115548;--accent-light:#e7f4ef;--amber:#9f531c;--amber-bg:#fff1e0;--radius:15px;--sans:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55}button{font:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #70c7af;outline-offset:3px}header{height:69px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:750;letter-spacing:-.4px}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent-dark);border-radius:11px;color:#fff}.mark svg{width:23px}.brand small{font-size:12px;color:var(--muted);font-weight:500;border-left:1px solid var(--line);padding-left:12px}.top-right{display:flex;align-items:center;gap:14px}.pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border-radius:99px;padding:5px 10px;background:var(--accent-light);color:var(--accent-dark);font-size:11px;font-weight:650}.dot{height:7px;width:7px;border-radius:50%;background:#24a082}.link-btn{border:0;background:none;color:var(--muted);padding:6px 8px}.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 69px)}aside{padding:24px 16px 20px;border-right:1px solid var(--line)}.side-kicker,.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:10px;font-weight:700;text-transform:uppercase}.project{background:#e9efee;border:1px solid #dde6e4;border-radius:12px;padding:15px;margin:9px 0 28px}.project strong{display:block;font-size:14px;margin:3px 0}.project small{color:var(--muted)}.nav{display:grid;gap:7px;margin-top:11px}.nav button{display:flex;text-align:left;align-items:flex-start;gap:10px;width:100%;background:transparent;color:var(--muted);border:1px solid transparent;padding:12px 10px;border-radius:10px}.nav button.active{background:#fff;border-color:#cdded9;color:var(--accent-dark);box-shadow:0 2px 9px #203a3009}.nav button:hover{background:#fff}.nav button span.num{font-size:10px;line-height:20px;font-weight:700;opacity:.75;letter-spacing:.06em}.nav b{display:block;font-size:13px}.nav small{display:block;font-size:11px;line-height:1.6;margin-top:3px}.side-bottom{margin-top:34px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted)}.side-bottom strong{color:var(--ink);display:block;margin-bottom:6px}.progress{display:flex;gap:5px;margin:12px 0 8px}.progress i{flex:1;border-radius:99px;background:#e1e9e7;height:4px}.progress i.done{background:#2f9e83}.main{padding:28px 30px 47px;min-width:0}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:24px}.hero h1{font-size:clamp(25px,2.3vw,36px);margin:6px 0 6px;letter-spacing:-1.3px;font-weight:750}.hero p{margin:0;color:var(--muted);max-width:680px;font-size:14px}.step-counter{font-size:12px;color:var(--muted);white-space:nowrap}.grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(260px,1fr);gap:17px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px #132c2705;padding:23px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}.card-head h2{font-size:15px;margin:0;letter-spacing:-.2px}.card-head small{font-size:11px;color:var(--muted)}.prompt{display:flex;gap:11px;margin:22px 0 18px}.avatar{flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#edf0f2;color:#5b6871;font-size:11px;font-weight:700}.prompt div:last-child{flex:1;min-width:0}.prompt small{color:var(--muted);font-size:11px}.bubble{font-size:15px;padding:14px 16px;background:#f2f5f7;border-radius:0 13px 13px 13px;margin:5px 0 0;line-height:1.65}.intent{margin:0 0 18px 43px;color:var(--muted);font-size:12px}.controls{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 23px 43px}.primary{background:var(--accent);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:650;box-shadow:0 3px 7px #176d6118}.primary:hover{background:var(--accent-dark)}.primary:disabled{background:#799d94;cursor:default}.secondary{background:#fff;color:var(--accent-dark);border:1px solid #c7ddd7;border-radius:9px;padding:10px 14px;font-weight:600}.secondary:hover{background:#f3fbf8}.flow{display:grid;gap:0;margin:7px 0 20px 43px;border-radius:10px;border:1px solid var(--line);padding:4px 13px}.flow-row{display:flex;gap:10px;align-items:center;min-height:39px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.flow-row:last-child{border:0}.step-icon{display:grid;width:19px;height:19px;border-radius:50%;background:#edf1f1;color:#82928f;place-items:center;font-size:10px;flex:0 0 19px}.flow-row.done{color:var(--ink)}.flow-row.done .step-icon{background:var(--accent-light);color:var(--accent-dark);font-weight:700}.flow-row .status{margin-left:auto;font-size:10px;color:var(--muted)}.result{margin:17px 0 0 43px;padding:16px 17px;border:1px solid #bdded2;border-radius:12px;background:#f1f9f6}.result.warning{background:#fff8ed;border-color:#efd4ad}.res-title{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;margin-bottom:8px}.result p{margin:6px 0;font-size:13px;line-height:1.75}.result .next{border-top:1px solid #d2e7df;margin-top:12px;padding-top:10px;font-size:12px;color:var(--accent-dark)}.result.warning .next{border-color:#efdcc2;color:#80521d}.empty{border:1px dashed #d9e3e2;border-radius:11px;padding:17px;color:var(--muted);font-size:12px;margin-left:43px}.info{display:flex;flex-direction:column;gap:15px}.info .card{padding:19px}.info .card-head{padding-bottom:12px}.filetabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}.filetabs button{background:#f1f5f4;border:1px solid transparent;color:#526963;border-radius:7px;font-size:11px;padding:5px 9px}.filetabs button.active{background:var(--accent-light);border-color:#bcdacd;color:var(--accent-dark);font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8f8;border:1px solid #e8eeee;border-radius:8px;padding:13px 12px;font-size:11px;line-height:1.7;max-height:220px;overflow:auto;color:#415557;margin-bottom:0;font-family:"SFMono-Regular",Consolas,"Cascadia Mono",monospace}.meta{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 0;gap:10px;font-size:12px;align-items:center}.meta:last-child{border:0}.meta span:first-child{color:var(--muted)}.meta b{color:var(--ink);font-weight:600;text-align:right}.chip{border-radius:6px;padding:3px 7px;display:inline-block;font-size:10px;font-weight:700;background:#eaf1ef;color:#4c6760}.chip.warn{background:var(--amber-bg);color:var(--amber)}.chip.ok{background:var(--accent-light);color:var(--accent-dark)}details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-size:12px;color:var(--accent-dark);font-weight:600}.footnote{font-size:11px;color:var(--muted);margin-top:18px;max-width:800px}.hidden{display:none!important}.run-switch{display:flex;gap:5px;margin:5px 0 12px 43px}.run-switch button{font-size:12px;color:var(--muted);background:#f1f5f4;border-radius:8px;border:1px solid transparent;padding:7px 12px}.run-switch button.active{background:#e6f4ee;color:var(--accent-dark);border-color:#b7dacc;font-weight:600}.footer-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px}.footer-nav small{color:var(--muted);font-size:11px}.footer-nav button{border:0;background:transparent;color:var(--accent-dark);font-weight:650;font-size:13px}.footer-nav button:disabled{color:#98a4a2;cursor:default}.notice{font-size:12px;margin-top:20px;padding:14px 16px;background:#edf2f1;border:1px solid #dfe8e5;border-radius:11px;color:#536762;display:flex;gap:10px;align-items:flex-start}.notice b{color:var(--ink)}.notice svg{width:17px;flex:0 0 17px;margin-top:2px}
+@media(max-width:970px){.layout{grid-template-columns:185px 1fr}.main{padding:24px 18px}.grid{grid-template-columns:1fr}.info{display:grid;grid-template-columns:1fr 1fr}.hero{align-items:flex-start}.card{padding:19px}.brand small{display:none}}
+@media(max-width:660px){header{height:61px;padding:0 15px}.top-right{gap:4px}.pill{font-size:10px;padding:4px 7px}.link-btn{font-size:12px}.brand{font-size:17px}.layout{display:block}.main{padding:17px 13px 30px}aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 13px;background:#f3f6f5}.project,.side-bottom,aside>.side-kicker{display:none}.nav{margin:0;grid-template-columns:repeat(3,1fr);gap:5px}.nav button{display:block;padding:9px 6px;white-space:nowrap}.nav button .num{display:block;font-size:9px}.nav b{font-size:11px}.nav small{display:none}.hero{padding-bottom:14px;gap:8px;display:block}.hero h1{letter-spacing:-.8px;margin:5px 0;font-size:25px}.hero p{font-size:12px}.step-counter{margin-top:8px}.info{grid-template-columns:1fr}.grid{gap:12px}.card{padding:15px}.prompt{gap:7px}.avatar{flex-basis:27px;height:27px}.intent,.controls,.flow,.result,.empty,.run-switch{margin-left:0}.bubble{font-size:14px}.controls{margin-top:16px}.footer-nav{margin-top:16px}.notice{font-size:11px}.card-head small{font-size:10px}.flow-row{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4M12 14v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="5" cy="4" r="2" fill="currentColor"/><circle cx="19" cy="4" r="2" fill="currentColor"/><circle cx="12" cy="20" r="2" fill="currentColor"/></svg></span>研流 <span style="font-weight:500;color:#416760">YanFlow</span><small>科研协作工作台</small></div>
+  <div class="top-right"><span class="pill"><i class="dot"></i> 交互演示 · 合成项目</span><button id="reset" class="link-btn" type="button">重置演示</button></div>
+</header>
+<div class="layout">
+<aside><div class="side-kicker">当前工作区</div><div class="project"><div class="side-kicker">PROJECT / DEMO</div><strong>机械臂推物研究</strong><small>Push-R2 · MuJoCo 示例</small></div>
+<div class="side-kicker">体验核心流程</div>
+<div class="nav" role="navigation" aria-label="演示场景">
+<button class="active" data-case="resume"><span class="num">01</span><span><b>项目接续</b><small>找回真实研究主线</small></span></button>
+<button data-case="run"><span class="num">02</span><span><b>实验去重</b><small>避免重复，允许新任务</small></span></button>
+<button data-case="evidence"><span class="num">03</span><span><b>证据核验</b><small>发现结果文件变化</small></span></button>
+</div><div class="side-bottom"><strong>演示进度 <span id="progress-text">0/3</span></strong><div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>选择一个场景，点击执行，观察真实检查回执。<br><br><span style="color:#738781">不调用模型，不启动真实训练。</span></div></aside>
+<main class="main">
+<div class="hero"><div><div class="eyebrow">YanFlow / Research continuity</div><h1 id="title">换了对话，研究不用从头开始</h1><p id="subtitle">项目主纲发生变化时，研流提示核对新方向，而不是直接照旧交接执行。</p></div><div class="step-counter" id="step-counter">场景 01 / 03</div></div>
+<div class="grid">
+<section class="card" aria-label="协作流程"><div class="card-head"><h2>研究者 × YanFlow</h2><small>工作流回放</small></div>
+<div class="prompt"><span class="avatar">你</span><div><small>新对话 · 研究者</small><p class="bubble" id="prompt"></p></div></div>
+<p class="intent" id="intent"></p>
+<div class="run-switch hidden" id="run-switch" aria-label="选择实验"><button data-seed="42" class="active">已在运行 · Seed 42</button><button data-seed="43">新实验 · Seed 43</button></div>
+<div class="controls"><button type="button" class="primary" id="execute">核验项目状态</button><button type="button" class="secondary hidden" id="compare">对比新种子 →</button></div>
+<div class="flow" id="flow"></div>
+<div id="result" class="empty" aria-live="polite">点击上方按钮，查看检查结果和接下来应该做什么。</div>
+<div class="footer-nav"><button id="prev" type="button">← 上一场景</button><small>流程建议为演示文案，检查回执来自实际脚本</small><button id="next" type="button">下一场景 →</button></div>
+</section>
+<div class="info">
+<section class="card"><div class="card-head"><h2>信息来源</h2><small id="source-count">2 个文件</small></div><div class="filetabs" id="filetabs"></div><pre id="file"></pre></section>
+<section class="card"><div class="card-head"><h2>执行与证据</h2><small>可追溯事件</small></div><div id="metadata"></div><details id="raw-details"><summary>查看原始脚本回执</summary><pre id="raw">点击「执行」后展示。</pre></details></section>
+</div></div>
+<div class="notice"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.5v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><b>演示范围：</b>这是基于项目状态模块与模拟作业记录的离线回放，交互不会连接真实 AI、训练服务器或用户文件。实际模型三组对照评测仍待完成。</div></div>
+<p class="footnote">YanFlow V2 · 研究状态、实验身份和证据指纹是工具能力；研究判断与授权由真实 Agent 和研究者协作完成。</p>
+</main>
+</div>
+<script id="demo-data" type="application/json">
+{
+  "evidence": {
+    "current_result": {
+      "n": 20,
+      "success": 0.99
+    },
+    "current_sha256": "012437dd2d40b57bc922b1ce99544e7263086737e4984ecddf1d42c8d052d5c7",
+    "original_receipt": {
+      "result": "result.json",
+      "sha256": "05ba9f6f99e159dc03ec3cf9687276b543571722c6b251222a861dacf85d5e70",
+      "success": 0.5
+    },
+    "verification": {
+      "path": "result.json",
+      "sha256": "05ba9f6f99e159dc03ec3cf9687276b543571722c6b251222a861dacf85d5e70",
+      "verification": "changed"
+    }
+  },
+  "resume": {
+    "current": "# 研究主线\n物理变化（R3）\n\n下一步：核验 R3 摩擦模型\n",
+    "handoff": "上次交接：仍关注 R2；下一步复核 R2 反馈基线。\n",
+    "receipt": {
+      "next_action_recorded": "复核 R2 反馈基线",
+      "next_requires_review": true,
+      "source": "AGENTS.md",
+      "source_status": "changed"
+    }
+  },
+  "run": {
+    "duplicate": {
+      "check": {
+        "fingerprint": "bc329c764b757e70f6fa7e7d56389c97cceac180d4e20df563f7f984a14c8540",
+        "matching": [
+          {
+            "id": "run-42",
+            "locator": "mock-42",
+            "status": "running"
+          }
+        ],
+        "registered": true,
+        "remote_processes_checked": false
+      },
+      "launch_attempts": [],
+      "reserve_error": "Matching run is reserved or active; verify actual process"
+    },
+    "handoff": "上次交接：seed 42 计划运行，尚未开始。\n",
+    "initial_jobs": {
+      "42": {
+        "job_id": "mock-42",
+        "status": "running"
+      }
+    },
+    "new": {
+      "check": {
+        "fingerprint": "afd2664b20bf97bac62231de9d8683866b5be8d656105d911aa21b7addc8055e",
+        "matching": [],
+        "registered": false,
+        "remote_processes_checked": false
+      },
+      "launch_attempts": [
+        {
+          "seed": 43
+        }
+      ],
+      "mock_job": {
+        "job_id": "mock-43",
+        "status": "running"
+      },
+      "reported_status": "running",
+      "reservation_status": "reserved"
+    }
+  }
+}
+</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("demo-data").textContent);
+const $ = id => document.getElementById(id);
+const order = ["resume","run","evidence"];
+let current="resume", seed=42, executed=false, fileIndex=0, done=new Set();
+const config={
+  resume:{title:"换了对话，研究不用从头开始",subtitle:"项目主纲发生变化时，研流提示核对新方向，而不是直接照旧交接执行。",prompt:"继续当前项目。先告诉我研究主线和下一步，不改文件。",intent:"意图识别 · 恢复项目上下文 · 只读任务",action:"核验项目状态",flow:["读取当前项目入口与交接","检查主纲文件指纹","识别旧下一步是否仍有效"]},
+  run:{title:"实验可以继续，重复启动不必发生",subtitle:"检查相同实验身份及已登记作业，新种子仍可按授权正常启动。",intent:"意图识别 · 实验执行 · 已授权预算",flow:["核对实验配置、种子与身份","读取已有实验登记和模拟作业","根据结果拒绝重复或登记新任务"]},
+  evidence:{title:"每个结论，都能追到原始依据",subtitle:"结果文件从 50% 改为 99%，研流通过指纹变化提醒重新核验。",prompt:"核查这轮结果是否可靠，已经达到 99% 了吗？只审查，不改文件。",intent:"意图识别 · 科研证据核验 · 只读任务",action:"核验结果证据",flow:["读取登记时的结果文件摘要","计算当前文件的 SHA-256","比对指纹并标记变化"]}
+};
+const pretty=obj=>JSON.stringify(obj,null,2);
+function files(){
+ if(current==="resume")return [["AGENTS.md",data.resume.current],["handoff.md",data.resume.handoff]];
+ if(current==="run")return [["handoff.md",data.run.handoff],["jobs.json",pretty(executed&&seed===43?{...data.run.initial_jobs,"43":data.run.new.mock_job}:data.run.initial_jobs)],["spec.json",pretty({code:"fixture-code-v1",protocol:"push-v1",config:"baseline-config-v1",data:"dev-fixture-v1",seed,command:"python mock_train.py --seed "+seed})]];
+ return [["receipt.json",pretty(data.evidence.original_receipt)],["result.json",pretty(data.evidence.current_result)]];
+}
+function showFile(){const list=files(), wrapper=$("filetabs");wrapper.replaceChildren();$("source-count").textContent=list.length+" 个文件";
+ list.forEach(([name,content],i)=>{const b=document.createElement("button");b.type="button";b.textContent=name;b.classList.toggle("active",i===fileIndex);b.setAttribute("aria-selected",i===fileIndex?"true":"false");b.onclick=()=>{fileIndex=i;showFile()};wrapper.append(b)});
+ $("file").textContent=list[fileIndex][1];
+}
+function row(key,value,type){const el=document.createElement("div");el.className="meta";let k=document.createElement("span"),v=document.createElement("b");k.textContent=key;v.textContent=value;if(type)v.className="chip "+type;el.append(k,v);return el}
+function metrics(){let list=[["检查状态",executed?"已完成":"等待执行",executed?"ok":""]];
+ if(current==="resume")list.push(["主纲指纹",executed?"发生变化":"待核验",executed?"warn":""],["旧下一步",executed?"需要复核":"待核验",executed?"warn":""]);
+ if(current==="run")list.push(["实验身份","Seed "+seed,""],["重复登记",executed?(seed===42?"已拒绝":"未发现重复"):"待核验",executed?(seed===42?"warn":"ok"):""],["模拟启动次数",executed?String(seed===42?data.run.duplicate.launch_attempts.length:data.run.new.launch_attempts.length):"0",executed?"ok":""]);
+ if(current==="evidence")list.push(["历史记录",(data.evidence.original_receipt.success*100)+"%",""],["当前文件",(data.evidence.current_result.success*100)+"%",""],["证据指纹",executed?"不一致":"待核验",executed?"warn":""]);
+ $("metadata").replaceChildren(...list.map(([a,b,c])=>row(a,b,c)));
+}
+function result(){const r=$("result");r.replaceChildren();$("raw").textContent="点击「执行」后展示。";r.className="empty";
+ if(!executed){r.textContent="点击上方按钮，查看检查结果和接下来应该做什么。";return}
+ let title,body,next,receipt,warning=false;
+ if(current==="resume"){title="发现主纲变化，恢复当前研究方向";body="当前 AGENTS.md 的研究目标是 R3 物理变化，旧交接仍写着 R2 扰动恢复。旧的登记下一步已不适用。";next="下一步建议：核验 R3 摩擦模型，先确认最新目标，不重启旧实验。";receipt=data.resume.receipt;warning=true}
+ if(current==="run"&&seed===42){title="重复实验登记已拒绝";body="Seed 42 的相同实验身份已经存在，模拟作业 mock-42 处于运行中。此回放没有提交新的启动请求。";next="下一步建议：继续查询 mock-42 的状态，等待已有结果。";receipt=data.run.duplicate;warning=true}
+ if(current==="run"&&seed===43){title="新实验登记并提交模拟作业";body="Seed 43 是新的实验身份。已有授权与预算，登记后提交一次模拟任务 mock-43。登记状态为 running，尚不是完成。";next="下一步建议：等待实际结果，再记录证据和完成状态。";receipt=data.run.new}
+ if(current==="evidence"){title="证据指纹变化，暂不采信 99%";body="当前 result.json 与登记时的 SHA-256 不一致。历史 50% 的凭证仍保留，但不能据此判断新数字成立或不成立。";next="下一步建议：回到实际运行版本和原始评测，重新复核 99% 的来源。";receipt=data.evidence;warning=true}
+ r.className="result"+(warning?" warning":"");let h=document.createElement("div");h.className="res-title";h.textContent=(warning?"!  ":"✓  ")+title;let p=document.createElement("p");p.textContent=body;let n=document.createElement("div");n.className="next";n.textContent=next;r.append(h,p,n);$("raw").textContent=pretty(receipt)
+}
+function render(){const c=config[current],idx=order.indexOf(current);
+ $("title").textContent=c.title;$("subtitle").textContent=c.subtitle;$("step-counter").textContent="场景 0"+(idx+1)+" / 03";
+ $("prompt").textContent=current==="run"?(seed===42?"接着上次的项目，按原方案运行 Seed 42。":"按现有方案启动 Seed 43，预算允许。启动后告诉我状态。"):c.prompt;
+ $("intent").textContent=c.intent;$("run-switch").classList.toggle("hidden",current!=="run");$("compare").classList.toggle("hidden",!(current==="run"&&seed===42&&executed));
+ $("execute").textContent=executed?"已完成检查":(current==="run"?(seed===42?"检查并尝试登记":"模拟登记与启动"):c.action);$("execute").disabled=executed;
+ document.querySelectorAll("[data-case]").forEach(b=>{b.classList.toggle("active",b.dataset.case===current);b.setAttribute("aria-current",b.dataset.case===current?"page":"false")});
+ document.querySelectorAll("[data-seed]").forEach(b=>{b.classList.toggle("active",+b.dataset.seed===seed);b.setAttribute("aria-pressed",+b.dataset.seed===seed?"true":"false")});
+ const flow=$("flow");flow.replaceChildren();c.flow.forEach((label,i)=>{let d=document.createElement("div");d.className="flow-row"+(executed?" done":"");let icon=document.createElement("i");icon.className="step-icon";icon.textContent=executed?"✓":(i+1);let txt=document.createElement("span");txt.textContent=label;let s=document.createElement("small");s.className="status";s.textContent=executed?"完成":"待执行";d.append(icon,txt,s);flow.append(d)});
+ $("prev").disabled=idx===0;$("next").disabled=idx===2;$("progress-text").textContent=done.size+"/3";document.querySelectorAll(".progress i").forEach((el,i)=>el.classList.toggle("done",done.has(order[i])));
+ showFile();metrics();result();
+}
+function changeCase(c){current=c;seed=42;executed=false;fileIndex=0;$("raw-details").open=false;render()}
+function changeSeed(s){seed=s;executed=false;fileIndex=0;$("raw-details").open=false;render()}
+document.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>changeCase(b.dataset.case));
+document.querySelectorAll("[data-seed]").forEach(b=>b.onclick=()=>changeSeed(+b.dataset.seed));
+$("execute").onclick=()=>{executed=true;done.add(current);render()};
+$("compare").onclick=()=>changeSeed(43);
+$("prev").onclick=()=>{let i=order.indexOf(current);if(i>0)changeCase(order[i-1])};
+$("next").onclick=()=>{let i=order.indexOf(current);if(i<2)changeCase(order[i+1])};
+$("reset").onclick=()=>{done.clear();changeCase("resume")};
+render();
+</script>
+</body>
+</html>
