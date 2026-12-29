@@ -71,11 +71,10 @@ def initialize(library_dir: Path | None = None, project_dir: Path | None = None,
             raise ValueError(f'记录文件不存在或当前不可访问，未写入：{record}')
     if project_dir and not entrypoints_only:
         for standard, aliases in DIRECTORY_ALIASES.items():
-            if not (project_dir / standard).exists():
-                matches = [alias for alias in aliases if (project_dir / alias).is_dir()]
-                if matches:
-                    raise ValueError(f'{standard} 发现可能等价目录 {matches}；先与使用者选择映射，'
-                                     '不要新建近似名目录。已有项目可用 --entrypoints-only。')
+            matches = [alias for alias in aliases if (project_dir / alias).is_dir()]
+            if matches:
+                raise ValueError(f'{standard} 发现可能等价目录 {matches}；先与使用者选择映射，'
+                                 '不要新建或继续填充平行目录。已有项目可用 --entrypoints-only。')
     values = {
         'LIBRARY_DIR': library_dir.as_posix() if library_dir else '可选，未建立',
         'LIBRARY_REFERENCE': ('主机：`' + gethostname() + '`；路径：`' + (library_dir / 'index.md').as_posix()
@@ -102,7 +101,18 @@ def initialize(library_dir: Path | None = None, project_dir: Path | None = None,
                         for target, template in PROJECT_FILES.items()]
         outputs += [(project_dir / ENTRYPOINT_FILES[kind], render('tool-entrypoint.md', values))
                     for kind in dict.fromkeys(entrypoints)]
-    # Reject incompatible file targets before any creation.
+    # Preflight directories as well as files; never follow a nested symlink.
+    directories = []
+    if library_dir:
+        directories.append(library_dir / 'papers')
+    if project_dir:
+        directories.append(project_dir)
+        if not entrypoints_only:
+            directories.extend(project_dir / rel for rel in ['related_work', '复现', 'experiment', 'DataSet'])
+    for target in [*directories, *(path.parent for path, _ in outputs)]:
+        for parent in (target, *target.parents):
+            if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
+                raise ValueError(f'目录路径不安全或不可用，未创建：{parent}')
     for path, _ in outputs:
         if path.is_symlink() or (path.exists() and not path.is_file()):
             raise ValueError(f'目标不是普通文件，未覆盖：{path}')
