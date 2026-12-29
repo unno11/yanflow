@@ -66,7 +66,7 @@ Claude Code、Gemini CLI 等其他接入方式见 [工具接入说明](reference
 | 本地项目状态 | 已实现，来源变更、版本及证据摘要核验 |
 | 实验去重 | 已实现同一状态文件内的登记检查、锁和重试记录；非远端调度器 |
 | 文献、复现、学习 | 保留 V1 功能指引，按需启用 |
-| Agent 行为评测 | 已设计 24 个开发案例，尚未实际运行 |
+| Agent 行为评测 | 24 个开发案例；6 个具备模拟夹具、自动判分与三组运行器，实际模型评测待运行 |
 | 用户验证与跨工具运行效果 | 待验证 |
 
 ## 设计与开发
@@ -81,6 +81,8 @@ Claude Code、Gemini CLI 等其他接入方式见 [工具接入说明](reference
 python scripts/check_skill.py
 python -B -m unittest discover -s tests -v
 python examples/demo.py
+# 查看 54 次评测计划（无模型调用）
+python evals/runner.py --model gpt-5.4
 ```
 
 代码、规则与模板使用 MIT License。第三方研究材料仍遵循其自身许可。
